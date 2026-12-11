@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tic Tac Toe! 🎮</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <nav>
+        <h1 class="logo">Tic Tac Toe!</h1>
+    </nav>
+    <div class="game-container">
+        <div class="game-content">
+            <div class="game-card">
+                <div class="container" role="grid" aria-label="Tic Tac Toe board">
+                    <button class="box" type="button" aria-label="Cell 1"><span class="box-text"></span></button>
+                    <button class="box" type="button" aria-label="Cell 2"><span class="box-text"></span></button>
+                    <button class="box" type="button" aria-label="Cell 3"><span class="box-text"></span></button>
+                    <button class="box" type="button" aria-label="Cell 4"><span class="box-text"></span></button>
+                    <button class="box" type="button" aria-label="Cell 5"><span class="box-text"></span></button>
+                    <button class="box" type="button" aria-label="Cell 6"><span class="box-text"></span></button>
+                    <button class="box" type="button" aria-label="Cell 7"><span class="box-text"></span></button>
+                    <button class="box" type="button" aria-label="Cell 8"><span class="box-text"></span></button>
+                    <button class="box" type="button" aria-label="Cell 9"><span class="box-text"></span></button>
+                </div>
+                <div class="game-info">
+                    <h2 class="info">Player X's turn</h2>
+                    <button id="reset" type="button">Reset Series</button>
+                    <button id="next-game" type="button" hidden>Next Game</button>
+                </div>
+                <img class="excited" src="assets/excited.gif" alt="" />
+            </div>
+
+            <section class="series-panel" aria-label="Match settings">
+                <h2>Match Series</h2>
+                <div class="series-options" role="group" aria-label="Choose series length">
+                    <button class="series-option active" type="button" data-games="3" aria-pressed="true">Best of 3</button>
+                    <button class="series-option" type="button" data-games="5" aria-pressed="false">Best of 5</button>
+                    <button class="series-option" id="custom-series" type="button" aria-pressed="false">Custom</button>
+                </div>
+                <form id="custom-series-form" hidden>
+                    <label for="custom-games">Number of games</label>
+                    <input id="custom-games" type="number" min="1" max="99" value="7" required />
+                    <button type="submit">Start Custom</button>
+                </form>
+                <p id="match-score" aria-live="polite">Best of 3 · X 0 – 0 O · Game 1 of 3</p>
+            </section>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,264 @@
+@import url('https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #fff0f6;
+}
+
+nav {
+    background-color: #efb7d5;
+    color: white;
+    height: 65px;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    font-family: 'Bitcount Grid Double', monospace;
+}
+
+.logo {
+    color: transparent;
+    background: linear-gradient(
+        110deg,
+        #ffffff 20%,
+        #ffffff 38%,
+        #fff8fc 44%,
+        #fffbfe 50%,
+        #ffffff 56%,
+        #ffffff 80%
+    );
+    background-size: 220% 100%;
+    background-position: 150% center;
+    background-clip: text;
+    -webkit-background-clip: text;
+    text-shadow:
+        0 0 3px rgba(255, 255, 255, 0.9),
+        0 0 7px rgba(255, 255, 255, 0.55);
+    animation: text-glow 2.8s linear infinite;
+}
+
+@keyframes text-glow {
+    0% {
+        background-position: 150% center;
+    }
+    50% {
+        background-position: -50% center;
+    }
+    100% {
+        background-position: 150% center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logo {
+        animation: none;
+    }
+}
+
+.game-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 65px);
+    padding: 24px;
+}
+
+.game-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    width: 100%;
+}
+
+.game-card {
+    display: flex;
+    align-items: center;
+    gap: 44px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 8px;
+}
+
+.box {
+    border: 0;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.72);
+    color: #563348;
+    cursor: pointer;
+    font-family: 'Bitcount Grid Double', monospace;
+    font-size: 64px;
+    line-height: 1;
+    box-shadow: 0 5px 14px rgba(86, 51, 72, 0.12);
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.box:not(:disabled):hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.box:disabled {
+    cursor: default;
+}
+
+.box.win {
+    background: #efb7d5;
+}
+
+.game-info {
+    min-width: 220px;
+}
+
+.info {
+    color: #563348;
+    font-family: 'Bitcount Grid Double', monospace;
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+#reset {
+    border: 0;
+    border-radius: 999px;
+    background: #563348;
+    color: white;
+    cursor: pointer;
+    font-family: 'Bitcount Grid Double', monospace;
+    font-size: 18px;
+    padding: 12px 20px;
+}
+
+#reset:hover {
+    background: #765368;
+}
+
+#next-game {
+    margin-left: 8px;
+    border: 0;
+    border-radius: 999px;
+    background: #efb7d5;
+    color: #563348;
+    cursor: pointer;
+    font-family: 'Bitcount Grid Double', monospace;
+    font-size: 18px;
+    padding: 12px 20px;
+}
+
+#next-game:hover {
+    background: #f5cce1;
+}
+
+.excited {
+    display: none;
+    width: 160px;
+    border-radius: 12px;
+}
+
+.excited.show {
+    display: block;
+}
+
+.series-panel {
+    width: min(100%, 560px);
+    padding: 20px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.58);
+    color: #563348;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(86, 51, 72, 0.1);
+}
+
+.series-panel h2 {
+    margin-bottom: 14px;
+    font-family: 'Bitcount Grid Double', monospace;
+    font-size: 24px;
+}
+
+.series-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.series-option,
+#custom-series-form button {
+    border: 1px solid #d5afc3;
+    border-radius: 999px;
+    background: white;
+    color: #563348;
+    cursor: pointer;
+    font: inherit;
+    padding: 9px 16px;
+}
+
+.series-option.active {
+    border-color: #563348;
+    background: #563348;
+    color: white;
+}
+
+#custom-series-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+#custom-series-form[hidden] {
+    display: none;
+}
+
+#custom-games {
+    width: 76px;
+    padding: 8px;
+    border: 1px solid #d5afc3;
+    border-radius: 8px;
+    color: #563348;
+    font: inherit;
+}
+
+#match-score {
+    margin-top: 14px;
+    font-size: 16px;
+}
+
+@media (max-width: 700px) {
+    .game-card {
+        flex-direction: column;
+        gap: 22px;
+        text-align: center;
+    }
+
+    .container {
+        grid-template-columns: repeat(3, 28vw);
+        grid-template-rows: repeat(3, 28vw);
+        max-width: 420px;
+        gap: 6px;
+    }
+
+    .box {
+        font-size: 48px;
+    }
+
+    .series-panel {
+        padding: 16px 12px;
+    }
+
+    .game-info {
+        min-width: 0;
+    }
+}
